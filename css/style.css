@@ -1,0 +1,69 @@
+:root{
+  --bg:#f4f6f9; --card:#fff; --ink:#1d2b3a; --acc:#1f6feb;
+  --line:#dde3ea; --danger:#d64545;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(90deg,#1d2b3a,#2d4a6b);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:1.6rem}
+header p{margin:4px 0 0;opacity:.92}
+
+.tabs{display:flex;gap:4px;padding:10px 24px 0;background:#e7ecf2;flex-wrap:wrap}
+.tab{border:0;padding:10px 18px;border-radius:8px 8px 0 0;background:transparent;cursor:pointer;font-weight:600;color:#44566c}
+.tab.active{background:var(--card);color:var(--acc)}
+
+main{padding:20px 24px}
+.panel{display:none}
+.panel.active{display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card > label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:#334155;margin-bottom:8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+
+.toolbar{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.hint{color:#64748b;font-size:.88rem}
+.ok{color:#1a7f37;font-weight:600}
+
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 14px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.danger{color:var(--danger)}
+.btn.small{padding:3px 9px}
+
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap;vertical-align:middle}
+th{background:#f0f4f8;font-weight:600}
+td input,td select,.card input,.card select,.form-grid input,.form-grid select{
+  padding:5px 6px;border:1px solid #c8d2dc;border-radius:5px;font-size:.9rem;background:#fff}
+td input[type=number]{width:82px}
+td input.rep{width:70px}
+td .dims label{display:inline-flex;flex-direction:column;font-size:.7rem;color:#64748b;margin-right:4px}
+td .dims input{width:66px}
+.calc{font-variant-numeric:tabular-nums;background:#f8fbff;text-align:right}
+table.kv td:first-child{font-weight:500}
+
+.summary{margin-top:12px;padding:10px 14px;background:#eef5ff;border-radius:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.form-grid label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:#334155}
+.form-grid input,.form-grid select{width:100%}
+.card select{width:100%}
+
+.sketch-box{background:#fff;border:1px dashed #c8d2dc;border-radius:8px;padding:8px;text-align:center}
+.sketch{width:100%;max-width:440px;height:auto}
+.sketch .mur{fill:#d5d9de;stroke:#7b8794}
+.sketch .acier{fill:#9fb3c8;stroke:#2c3e50;stroke-width:1.5}
+.sketch .acier-fin{fill:none;stroke:#2c3e50;stroke-width:4}
+.sketch .tube{fill:#fff;stroke:#2c3e50;stroke-width:2}
+.sketch .collier{fill:none;stroke:#e67e22;stroke-width:3}
+.sketch .tige{stroke:#2c3e50;stroke-width:3}
+.sketch .ligne-cote{stroke:#c0392b;stroke-dasharray:4 3;stroke-width:1}
+.sketch .cote{fill:#c0392b;font-size:11px;font-family:Arial,sans-serif}
+
+footer{padding:14px 24px;color:#64748b;font-size:.85rem;text-align:center}
+
+@media print{
+  nav, .toolbar, .btn, #btnAddLigne{display:none !important}
+  .panel{display:block !important}
+  .card{break-inside:avoid}
+}
