@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StructCalc – Poids & Surfaces structures métalliques</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <h1>🏗️ StructCalc</h1>
+  <p>Poids, surfaces et peinture – Structures métalliques &amp; supports de tuyauterie<br>
+     <small>EN 10025 · EN 10365 · EN 10056 · EN 10219 · EN 1993 · EN 13480 · EN ISO 12944</small></p>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="tab-struct">1 · Profilés</button>
+  <button class="tab" data-tab="tab-supports">2 · Supports de tuyauterie</button>
+  <button class="tab" data-tab="tab-recap">3 · Peinture &amp; récapitulatif</button>
+</nav>
+
+<main>
+
+  <!-- ===================== ONGLET 1 : PROFILÉS ===================== -->
+  <section id="tab-struct" class="panel active">
+    <div class="toolbar">
+      <button id="btnAddLigne" class="btn primary">+ Ajouter une barre</button>
+      <label class="hint"><input type="checkbox" id="chkInt" /> Peindre aussi l'intérieur des tubes creux</label>
+      <span class="hint">Modifier une dimension passe le profil en « Personnalisé ».</span>
+    </div>
+    <div class="table-wrap">
+      <table id="tblLignes">
+        <thead>
+          <tr>
+            <th>Repère</th><th>Famille</th><th>Profil</th><th>Dimensions (mm)</th>
+            <th>L (mm)</th><th>Qté</th><th>Matériau</th>
+            <th>Masse /m (kg)</th><th>Surface /m (m²)</th>
+            <th>Poids total (kg)</th><th>Surface tot. (m²)</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="summary" id="sumStruct"></div>
+  </section>
+
+  <!-- ===================== ONGLET 2 : SUPPORTS ===================== -->
+  <section id="tab-supports" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <label>Modèle de support
+          <select id="selModele"></select>
+        </label>
+        <p id="descModele" class="hint"></p>
+        <div id="formSupport" class="form-grid"></div>
+        <div class="form-grid">
+          <label>Matériau <select id="selMatSupport"></select></label>
+          <label>Nombre de supports identiques <input type="number" id="qteSupport" value="1" min="1" /></label>
+        </div>
+        <button id="btnAddSupport" class="btn primary">✚ Ajouter au projet</button>
+        <p id="msgSupport" class="hint"></p>
+      </div>
+      <div class="card">
+        <h3>Croquis (indicatif, à adapter)</h3>
+        <div id="sketch" class="sketch-box"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Décompte par composant (unitaire)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Composant</th><th>Qté</th><th>Masse (kg)</th><th>Surface peinte (m²)</th></tr></thead>
+          <tbody id="tblComps"></tbody>
+        </table>
+      </div>
+      <div class="summary" id="resSupport"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ONGLET 3 : RÉCAP / PEINTURE ===================== -->
+  <section id="tab-recap" class="panel">
+    <div class="card"><h3>Métré structure</h3><div id="recapStruct"></div></div>
+    <div class="card"><h3>Supports de tuyauterie</h3><div id="recapSupports"></div></div>
+    <div class="card">
+      <h3>Totaux &amp; commande</h3>
+      <label>Marge commande (%) <input type="number" id="marge" value="5" min="0" step="1" /></label>
+      <div id="recapTotaux"></div>
+    </div>
+    <div class="card">
+      <h3>Peinture (ISO 12944)</h3>
+      <div class="form-grid">
+        <label>Système de peinture <select id="selPeinture"></select></label>
+        <label>Pertes d'application (%) <input type="number" id="perte" value="30" min="0" step="5" /></label>
+      </div>
+      <div id="recapPeinture"></div>
+    </div>
+    <div class="toolbar">
+      <button id="btnCSV" class="btn">⬇ Exporter CSV (Excel)</button>
+      <button id="btnPrint" class="btn">🖨 Imprimer / PDF</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Outil d'aide au métré. Les résultats ne remplacent pas la note de calcul ni la vérification
+  de l'ingénieur (EN 1993-1-1, EN 13480-3, etc.).
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/supports.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
